@@ -1,31 +1,37 @@
 # Local AI Learning
 
-A hands-on learning project exploring local LLMs and AI agents with Python and Ollama.
+A hands-on project exploring local LLMs and AI agent workflows in Python using Ollama.
 
-## Current functionality
+## Current Functionality
 
-The initial version sends a prompt to a locally hosted model and prints its response.
-
-- Python-to-Ollama integration
+- Interactive terminal chat loop (`main.py`) connected to a local Ollama model
+- Multi-turn conversation memory (`user` and `assistant` message history)
 - Model: `qwen3.5:4b`
-- No tool calling or agent workflows yet
+- Next milestone: Python tool calling and structured outputs
 
 ## Requirements
 
 - Python 3.10 or newer
-- [Ollama](https://ollama.com/) installed and running
-- Enough memory to run the model; performance depends on your hardware
+- [Ollama](https://ollama.com/) installed and running locally
+- Enough RAM/VRAM to run `qwen3.5:4b` - (in this project: Nvidia RTX4000 8GBVRAM)
 
-## Run
+## Setup
 
-Make sure Ollama is running, then execute:
-
+Clone the repository and navigate into the folder:
 ```bash
-python main.py
+   git clone <https://github.com/YnsChe/local-ai-learning.git>
+   cd "local-a-learning"
 ```
 
-The program asks the model:
+Install dependencies and pull the model:
+```bash
+    pip install -r requirements.txt
+    ollama pull qwen3.5:4b
+```
 
-> Explain what an AI agent is in 3 sentences.
-
-The response appears in the terminal. The first request may take longer while the model loads.
+## Run
+Make sure Ollama is Running, then start the chatloop:
+```bash
+pyhton main.py
+```
+To exit the chat type `exit`
