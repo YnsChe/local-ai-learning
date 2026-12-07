@@ -1,70 +1,41 @@
-from ollama import chat
-from datetime import datetime
+from agent import run_turn
 
-MODEL = "qwen3.5:4b"
+def main():
+    # Start the history with a system instruction so the model knows its rules and language.
+    messages = [
+        {
+            "role": "system",
+            "content": (
+                "You are a helpful local AI assistent."
+                "Always respond in English."
+                "When asked for the current time, use get_current_time."
 
-def get_current_time():
-    return datetime.now().strftime("%H:%M:%S")
-
-TOOLS = [
-    {
-        "type": "funciton",
-        "function": {
-            "name": "get_current_time",
-            "description": "Get the current time from the user's computer.",
-            "parameters": {
-                "type": "object",
-                "propreties": {},
-                "required": []
-            }
+            )
         }
-    }
-]
+    ]
 
-# Start the history with a system instruction so the model knows its rules and language.
-messages = [
-    {
-        "role": "system",
-        "content": "You are a helpful local AI assistent. Always respond in English."
-    }
-]
+    print("Welcome to your local Assistant, how can i help you today?")
+    print("Type 'exit' to quit.\n")
 
-print("Welcome to your local Assistant, how can i help you today?")
+    while True:
+        try:
+            user_input = input("You: ").strip()
+        except (KeyboardInterrupt, EOFError):
+            print("\nGoodbye!")
+            break
 
+        if user_input.lower() == "exit":
+            print("Goodbye!")
+            break
 
-while True:
-    user_input = input("You: ")
-    if user_input.lower() == "exit":
-        print("Goodbye")
-        break
+        # ignore empty input instead of sending it to the model.
+        if not user_input:
+            continue    
 
-    messages.append({"role": "user", "content": user_input})
+        print("Response loading ...")
+        answer = run_turn(messages, user_input)
+        print(f"\nAI: {answer}\n")
 
-    print("response loading ...")
-    # First Request, Model answers or request a tool.
-    response = chat( model=MODEL, messages=messages,tools=TOOLS, think=False)
-
-    messages.append(response.message)
-    if response.message.tool_calls:
-        for tool_call in response.message.tool_calls:
-            name = tool_call.function.name
-            arguments = tool_call.function.arguments
-
-            if name != "get_current_time":
-                result = f"Error: Unknown Tool '{name}'."
-            elif arguments:
-                result = f"Error: the requested tool takes no arguments"
-            else:
-                result = get_current_time()
-
-            # Debug
-            print(f"[tool] {name} -> {result}")
-
-            messages.append({"role": "tool", "tool_name": name, "content": result})
-
-        # Second Request --> explain tool result
-        response = chat (model=MODEL, messages=messages) 
-
-        messages.append(response.message)
-
-    print(f"\nAI: {response.message.content}\n")
+# Starts only when runnin: python main.py
+if __name__ == "__main__":
+    main()
