@@ -5,9 +5,10 @@ A hands-on project exploring local LLMs and AI agent workflows in Python using O
 ## Current Functionality
 
 - Interactive terminal chat loop (`main.py`) connected to a local Ollama model
-- Multi-turn conversation memory (`user` and `assistant` message history)
+- Multi-turn conversation memory
+- **Tool Calling:** Integration of Python functions allowing the AI to interact with the system (e.g., fetching current system time)
 - Model: `qwen3.5:4b`
-- Next milestone: Python tool calling and structured outputs
+
 
 ## Requirements
 
